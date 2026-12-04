@@ -21,6 +21,7 @@ import {
   inputDigit,
   inputOperator,
   type Operator,
+  pasteNumber,
   shouldShowClearEntry,
   toggleSign,
 } from './utils/calculatorEngine';
@@ -160,6 +161,27 @@ export default function App() {
   const handleClearHistory = useCallback(() => {
     setHistory([]);
   }, []);
+
+  const handlePasteValue = useCallback((rawText: string): boolean => {
+    const cleaned = rawText.trim().replace(/,/g, '').replace(/−/g, '-');
+    if (!/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+      return false;
+    }
+    setState((prev) => pasteNumber(prev, rawText) ?? prev);
+    return true;
+  }, []);
+
+  useEffect(() => {
+    if (mode !== 'calculator') return;
+    const onPaste = (e: ClipboardEvent) => {
+      const text = e.clipboardData?.getData('text');
+      if (text && handlePasteValue(text)) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [handlePasteValue, mode]);
 
   useEffect(() => {
     if (mode !== 'calculator') return;
@@ -365,6 +387,7 @@ export default function App() {
                 error={state.error}
                 canBackspace={canBackspace}
                 onBackspace={handleBackspace}
+                onPasteValue={handlePasteValue}
               />
 
               <div

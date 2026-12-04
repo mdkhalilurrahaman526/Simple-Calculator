@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Check, Copy, Delete } from 'lucide-react';
+import { Check, ClipboardPaste, Copy, Delete } from 'lucide-react';
 
 interface DisplayProps {
   formattedValue: string;
@@ -9,6 +9,7 @@ interface DisplayProps {
   error: string | null;
   canBackspace: boolean;
   onBackspace: () => void;
+  onPasteValue: (rawText: string) => boolean;
 }
 
 function getDynamicFontSize(text: string): string {
@@ -28,8 +29,10 @@ export const Display: React.FC<DisplayProps> = ({
   error,
   canBackspace,
   onBackspace,
+  onPasteValue,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [pasteStatus, setPasteStatus] = useState<'idle' | 'pasted' | 'invalid'>('idle');
   const touchStartX = useRef<number | null>(null);
 
   const handleCopy = async () => {
@@ -52,6 +55,18 @@ export const Display: React.FC<DisplayProps> = ({
       } finally {
         document.body.removeChild(textarea);
       }
+    }
+  };
+
+  const handlePasteClick = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      const ok = onPasteValue(text);
+      setPasteStatus(ok ? 'pasted' : 'invalid');
+      window.setTimeout(() => setPasteStatus('idle'), 1500);
+    } catch {
+      setPasteStatus('invalid');
+      window.setTimeout(() => setPasteStatus('idle'), 1500);
     }
   };
 
@@ -81,7 +96,7 @@ export const Display: React.FC<DisplayProps> = ({
     >
       {/* Top inline display utility strip */}
       <div className="flex items-center justify-between gap-3 mb-2 min-h-[36px]">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={handleCopy}
@@ -98,6 +113,27 @@ export const Display: React.FC<DisplayProps> = ({
               <>
                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Copy</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handlePasteClick}
+            aria-label="Paste number from clipboard"
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#4B6354] hover:text-[#0D1F14] hover:bg-[#15803D]/[0.07] dark:text-[#8DA696] dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {pasteStatus === 'pasted' ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
+                <span className="text-[#15803D] dark:text-[#4ADE80]">Pasted</span>
+              </>
+            ) : pasteStatus === 'invalid' ? (
+              <span className="text-[#DC2626] dark:text-[#F87171]">No number</span>
+            ) : (
+              <>
+                <ClipboardPaste className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Paste</span>
               </>
             )}
           </button>

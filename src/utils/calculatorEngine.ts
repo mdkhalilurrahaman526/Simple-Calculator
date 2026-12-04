@@ -197,6 +197,36 @@ export function inputDecimal(state: CalcState): CalcState {
   };
 }
 
+export function pasteNumber(state: CalcState, rawText: string): CalcState | null {
+  const cleaned = rawText.trim().replace(/,/g, '').replace(/−/g, '-');
+  if (!/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+    return null;
+  }
+
+  const normalized = decimalToRawString(parseDecimal(cleaned));
+
+  if (state.error || state.isFreshResult) {
+    return {
+      ...createInitialState(),
+      currentInput: normalized,
+    };
+  }
+
+  if (state.awaitingOperand) {
+    return {
+      ...state,
+      currentInput: normalized,
+      awaitingOperand: false,
+      completedExpression: null,
+    };
+  }
+
+  return {
+    ...state,
+    currentInput: normalized,
+  };
+}
+
 export function inputOperator(state: CalcState, op: Operator): CalcState {
   if (state.error) {
     return state;

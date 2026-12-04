@@ -57,12 +57,19 @@ export const CalcButton: React.FC<CalcButtonProps> = ({
       : 'bg-[#EEF4F0] text-[#0D1F14] hover:bg-[#E2EDE6] active:bg-[#D0E2D6] dark:bg-[#182920] dark:text-white dark:hover:bg-[#223A2D] dark:active:bg-[#2E4E3D]';
   }
 
+  const handleClick = () => {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(8);
+    }
+    onClick();
+  };
+
   return (
     <button
       type="button"
       aria-label={ariaLabel}
       aria-pressed={variant === 'operator' && isActive ? true : undefined}
-      onClick={onClick}
+      onClick={handleClick}
       className={`${baseClasses} ${shapeClasses} ${textSizeClasses} ${colorClasses} ${className}`}
     >
       <span className="tabular-nums">{label}</span>
