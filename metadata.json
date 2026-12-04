@@ -1,0 +1,6 @@
+{
+  "name": "iOS Style Calculator",
+  "description": "A modern, minimalist Apple-inspired calculator with real-time operator precedence, calculation history, full keyboard support, and dark/light themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
