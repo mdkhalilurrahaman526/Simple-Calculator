@@ -30,7 +30,7 @@ import { formatDisplayNumber } from './utils/decimalMath';
 type AppMode = 'calculator' | 'converter';
 
 const HISTORY_STORAGE_KEY = 'calc_history_v1';
-const THEME_STORAGE_KEY = 'calc_theme';
+const THEME_STORAGE_KEY = 'calc_theme_v2';
 const MAX_HISTORY_ITEMS = 50;
 
 function loadInitialHistory(): HistoryItem[] {
@@ -48,9 +48,9 @@ function loadInitialHistory(): HistoryItem[] {
 function loadInitialTheme(): 'dark' | 'light' {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -284,12 +284,12 @@ export default function App() {
     state.tokens.length > 0;
 
   return (
-    <div className="min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#11141C] lg:bg-[#EEF1F6] lg:dark:bg-[#07090E] text-[#0F172A] dark:text-[#F8FAFC] transition-colors duration-200 flex flex-col justify-center lg:px-8 lg:py-8">
+    <div className="min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B140F] lg:bg-[#EEF5F0] lg:dark:bg-[#060D09] text-[#0D1F14] dark:text-white transition-colors duration-200 flex flex-col justify-center lg:px-8 lg:py-8">
       <main className="w-full max-w-md mx-auto lg:max-w-5xl flex-1 lg:flex-none flex flex-col lg:grid lg:grid-cols-[410px_1fr] lg:gap-6 lg:items-stretch">
         {/* Main Calculator & Converter Housing */}
         <section
           aria-label={mode === 'calculator' ? 'Calculator' : 'Converter'}
-          className="flex-1 flex flex-col justify-between bg-[#FFFFFF] dark:bg-[#11141C] px-4 pt-3 pb-6 sm:px-6 sm:pt-5 sm:pb-7 lg:rounded-[38px] lg:border lg:border-slate-900/[0.07] lg:dark:border-white/[0.08] lg:shadow-[0_24px_60px_-15px_rgba(15,23,42,0.1)] lg:dark:shadow-none min-h-[640px]"
+          className="flex-1 flex flex-col justify-between bg-[#FFFFFF] dark:bg-[#0B140F] px-4 pt-3 pb-6 sm:px-6 sm:pt-5 sm:pb-7 lg:rounded-[38px] lg:border lg:border-[#15803D]/[0.1] lg:dark:border-white/[0.08] lg:shadow-[0_24px_60px_-15px_rgba(21,128,61,0.09)] lg:dark:shadow-none min-h-[640px]"
         >
           {/* Minimalist Top Bar: History (mobile) | Calculator / Converter Tabs | Theme Toggle */}
           <div className="flex items-center justify-between gap-2 pb-2">
@@ -298,25 +298,25 @@ export default function App() {
                 type="button"
                 onClick={() => setMobileHistoryOpen(true)}
                 aria-label="Open calculation history"
-                className="lg:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full text-[#0D1F14] dark:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] cursor-pointer"
               >
-                <History className="w-[18px] h-[18px] text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+                <History className="w-[18px] h-[18px] text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
               </button>
             </div>
 
             {/* Calculator | Converter Switch */}
             <nav
               aria-label="Workspace mode"
-              className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900/[0.05] dark:bg-white/[0.07]"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#EEF4F0] dark:bg-white/[0.07]"
             >
               <button
                 type="button"
                 aria-pressed={mode === 'calculator'}
                 onClick={() => setMode('calculator')}
-                className={`px-3.5 py-1.5 min-h-[34px] text-xs sm:text-sm font-display font-medium rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+                className={`px-3.5 py-1.5 min-h-[34px] text-xs sm:text-sm font-display font-medium rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] ${
                   mode === 'calculator'
-                    ? 'bg-[#FFFFFF] dark:bg-[#232938] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
-                    : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                    ? 'bg-[#15803D] text-white shadow-xs'
+                    : 'text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white'
                 }`}
               >
                 Calculator
@@ -328,10 +328,10 @@ export default function App() {
                   setMode('converter');
                   setSelectedConverter(null);
                 }}
-                className={`px-3.5 py-1.5 min-h-[34px] text-xs sm:text-sm font-display font-medium rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+                className={`px-3.5 py-1.5 min-h-[34px] text-xs sm:text-sm font-display font-medium rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] ${
                   mode === 'converter'
-                    ? 'bg-[#FFFFFF] dark:bg-[#232938] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
-                    : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                    ? 'bg-[#15803D] text-white shadow-xs'
+                    : 'text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white'
                 }`}
               >
                 Converter
@@ -344,12 +344,12 @@ export default function App() {
                 onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-                className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-900/[0.06] dark:hover:bg-white/[0.1] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full text-[#0D1F14] dark:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.1] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] cursor-pointer"
               >
                 {theme === 'dark' ? (
-                  <Sun className="w-[18px] h-[18px] text-[#60A5FA]" aria-hidden="true" />
+                  <Sun className="w-[18px] h-[18px] text-[#4ADE80]" aria-hidden="true" />
                 ) : (
-                  <Moon className="w-[18px] h-[18px] text-[#0F172A]" aria-hidden="true" />
+                  <Moon className="w-[18px] h-[18px] text-[#15803D]" aria-hidden="true" />
                 )}
               </button>
             </div>
@@ -530,7 +530,7 @@ export default function App() {
         {/* Desktop Calculation History Sidebar */}
         <aside
           aria-label="Calculation history"
-          className="hidden lg:flex flex-col bg-[#F8FAFC] dark:bg-[#151923] rounded-[32px] border border-slate-900/[0.07] dark:border-white/[0.08] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.06)] dark:shadow-none overflow-hidden max-h-[700px]"
+          className="hidden lg:flex flex-col bg-[#FFFFFF] dark:bg-[#0F1A14] rounded-[32px] border border-[#15803D]/[0.1] dark:border-white/[0.08] shadow-[0_24px_60px_-15px_rgba(21,128,61,0.06)] dark:shadow-none overflow-hidden max-h-[700px]"
         >
           <div className="flex-1 min-h-0">
             <HistoryPanel
@@ -540,7 +540,7 @@ export default function App() {
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t border-slate-900/[0.07] dark:border-white/[0.08] text-xs text-[#64748B] dark:text-[#94A3B8] flex items-center justify-between gap-4">
+          <div className="px-5 py-3.5 border-t border-[#15803D]/[0.08] dark:border-white/[0.08] text-xs text-[#4B6354] dark:text-[#8DA696] flex items-center justify-between gap-4">
             <span>Keyboard supported</span>
             <span className="font-display tabular-nums">
               0–9 · + − × ÷ · Enter · Backspace · Esc
@@ -564,11 +564,11 @@ export default function App() {
         >
           <div
             onClick={() => setMobileHistoryOpen(false)}
-            className="absolute inset-0 bg-[#07090E]/60 backdrop-blur-sm transition-opacity"
+            className="absolute inset-0 bg-[#060D09]/60 backdrop-blur-sm transition-opacity"
           />
-          <div className="relative z-10 bg-[#FFFFFF] dark:bg-[#151923] rounded-t-3xl border-t border-slate-900/[0.08] dark:border-white/[0.1] h-[72dvh] max-h-[600px] flex flex-col shadow-2xl">
+          <div className="relative z-10 bg-[#FFFFFF] dark:bg-[#0F1A14] rounded-t-3xl border-t border-[#15803D]/[0.1] dark:border-white/[0.1] h-[72dvh] max-h-[600px] flex flex-col shadow-2xl">
             <div className="pt-3 pb-1 flex justify-center shrink-0">
-              <div className="w-10 h-1.5 rounded-full bg-slate-900/15 dark:bg-white/20" />
+              <div className="w-10 h-1.5 rounded-full bg-[#15803D]/20 dark:bg-white/20" />
             </div>
             <div className="flex-1 min-h-0">
               <HistoryPanel

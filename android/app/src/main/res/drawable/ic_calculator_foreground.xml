@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calculator body inside adaptive safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,24 L71,24 A8,8 0 0 1 79,32 L79,76 A8,8 0 0 1 71,84 L37,84 A8,8 0 0 1 29,76 L29,32 A8,8 0 0 1 37,24 Z" />
+    <!-- Calculator screen -->
+    <path
+        android:fillColor="#14532D"
+        android:pathData="M38,31 L70,31 A3,3 0 0 1 73,34 L73,43 A3,3 0 0 1 70,46 L38,46 A3,3 0 0 1 35,43 L35,34 A3,3 0 0 1 38,31 Z" />
+    <!-- Row 1 circular buttons -->
+    <path android:fillColor="#15803D" android:pathData="M39.5,55 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#15803D" android:pathData="M54,55 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#22C55E" android:pathData="M68.5,55 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- Row 2 circular buttons -->
+    <path android:fillColor="#15803D" android:pathData="M39.5,65.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#15803D" android:pathData="M54,65.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#22C55E" android:pathData="M68.5,65.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- Row 3 wide 0 button + equals button -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M39.5,72 L54,72 A4,4 0 0 1 58,76 L58,76 A4,4 0 0 1 54,80 L39.5,80 A4,4 0 0 1 35.5,76 L35.5,76 A4,4 0 0 1 39.5,72 Z" />
+    <path android:fillColor="#16A34A" android:pathData="M68.5,76 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

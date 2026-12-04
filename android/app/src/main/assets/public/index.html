@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Calculator — Minimalist Precision</title>
     <meta
       name="description"
-      content="A modern, minimalist Apple-inspired calculator with real-time operator precedence, calculation history, full keyboard support, and dark/light themes."
+      content="A modern, minimalist Apple-inspired calculator with real-time operator precedence, calculation history, full keyboard support, and green & white themes."
     />
     <meta property="og:title" content="Calculator — Minimalist Precision" />
     <meta
       property="og:description"
-      content="A modern, minimalist Apple-inspired calculator with real-time operator precedence, calculation history, full keyboard support, and dark/light themes."
+      content="A modern, minimalist Apple-inspired calculator with real-time operator precedence, calculation history, full keyboard support, and green & white themes."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/calculator-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,19 +25,19 @@
     <script>
       (function () {
         try {
-          var savedTheme = localStorage.getItem('calc_theme');
-          if (savedTheme === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
+          var savedTheme = localStorage.getItem('calc_theme_v2');
+          if (savedTheme === 'dark') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-ZJBauup7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-jvfnUoNi.css">
+    <script type="module" crossorigin src="/assets/index-BohIMU12.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C3GronH0.css">
   </head>
-  <body class="bg-[#EEF1F6] text-[#0F172A] dark:bg-[#07090E] dark:text-[#F8FAFC] antialiased selection:bg-[#3B82F6]/30">
+  <body class="bg-[#EEF5F0] text-[#0D1F14] dark:bg-[#060D09] dark:text-[#FFFFFF] antialiased selection:bg-[#16A34A]/25">
     <div id="root"></div>
   </body>
 </html>

@@ -87,12 +87,12 @@ export const Display: React.FC<DisplayProps> = ({
             onClick={handleCopy}
             disabled={Boolean(error)}
             aria-label={copied ? 'Copied result' : 'Copy calculation result'}
-            className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-slate-900/[0.05] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] dark:hover:bg-white/[0.08] transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#4B6354] hover:text-[#0D1F14] hover:bg-[#15803D]/[0.07] dark:text-[#8DA696] dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] cursor-pointer whitespace-nowrap shrink-0"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80]" aria-hidden="true" />
-                <span className="text-[#16A34A] dark:text-[#4ADE80]">Copied</span>
+                <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
+                <span className="text-[#15803D] dark:text-[#4ADE80]">Copied</span>
               </>
             ) : (
               <>
@@ -108,7 +108,7 @@ export const Display: React.FC<DisplayProps> = ({
             disabled={!canBackspace}
             aria-label="Delete last digit"
             title="Backspace"
-            className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-slate-900/[0.05] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] dark:hover:bg-white/[0.08] transition-colors duration-150 disabled:opacity-30 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] cursor-pointer"
+            className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 rounded-lg text-[#4B6354] hover:text-[#0D1F14] hover:bg-[#15803D]/[0.07] dark:text-[#8DA696] dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors duration-150 disabled:opacity-30 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] cursor-pointer"
           >
             <Delete className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -119,7 +119,7 @@ export const Display: React.FC<DisplayProps> = ({
           {livePreview && (
             <span
               aria-live="polite"
-              className="text-sm font-display font-medium tabular-nums text-[#2563EB] dark:text-[#60A5FA] truncate block"
+              className="text-sm font-display font-medium tabular-nums text-[#15803D] dark:text-[#4ADE80] truncate block"
             >
               = {livePreview}
             </span>
@@ -131,7 +131,7 @@ export const Display: React.FC<DisplayProps> = ({
       <div className="min-h-[26px] flex items-center justify-end overflow-x-auto">
         <p
           aria-label="Current mathematical expression"
-          className="text-right text-[1rem] sm:text-[1.125rem] font-display font-normal tabular-nums text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap"
+          className="text-right text-[1rem] sm:text-[1.125rem] font-display font-normal tabular-nums text-[#4B6354] dark:text-[#8DA696] whitespace-nowrap"
         >
           {expression}
         </p>
@@ -149,13 +149,13 @@ export const Display: React.FC<DisplayProps> = ({
             <p className="font-display font-medium text-[#DC2626] dark:text-[#F87171] tracking-tight">
               {error}
             </p>
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
+            <p className="text-xs text-[#4B6354] dark:text-[#8DA696] mt-1">
               Press AC or enter a number to continue
             </p>
           </div>
         ) : (
           <p
-            className={`font-display font-light tabular-nums tracking-[-0.03em] text-right text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap transition-[font-size] duration-150 ${fontSizeClass}`}
+            className={`font-display font-light tabular-nums tracking-[-0.03em] text-right text-[#0D1F14] dark:text-white whitespace-nowrap transition-[font-size] duration-150 ${fontSizeClass}`}
           >
             {formattedValue}
           </p>
