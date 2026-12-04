@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -24,7 +25,7 @@ jobs:
 
       - name: Install dependencies and build web bundle
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           npx cap sync android
 
@@ -33,6 +34,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
         working-directory: android
@@ -69,10 +73,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh --version
           TAG="debug-apk-build-${{ github.run_number }}-${{ github.run_attempt }}"
           ASSET="${{ steps.prepare-asset.outputs.asset_path }}"
+          if [ ! -s "$ASSET" ]; then
+            echo "Prepared APK asset is missing or empty"
+            exit 1
+          fi
           gh release create "$TAG" "$ASSET#app-debug.apk" \
             --title "Debug APK Build #${{ github.run_number }}" \
             --target "${{ github.sha }}" \
             --latest \
             --notes "Automatically generated debug APK built by GitHub Actions (run #${{ github.run_number }}, attempt #${{ github.run_attempt }}, commit ${{ github.sha }}). For testing only."
+
+      - name: Report APK download result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.release.outcome }}" = "success" ]; then
+            TAG="debug-apk-build-${{ github.run_number }}-${{ github.run_attempt }}"
+            gh release view "$TAG"
+            DIRECT_URL="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/app-debug.apk"
+            echo "DIRECT APK DOWNLOAD: $DIRECT_URL"
+            {
+              echo "### DIRECT APK DOWNLOAD"
+              echo "$DIRECT_URL"
+              echo ""
+              echo "Backup Actions artifact \`app-debug-apk\` is also available."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::GitHub Release publishing failed. Check repository Settings -> Actions -> General -> Workflow permissions (Read and write permissions). The backup Actions artifact 'app-debug-apk' remains available."
+          fi
