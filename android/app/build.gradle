@@ -10,7 +10,7 @@ android {
         def envRun = System.getenv("GITHUB_RUN_NUMBER")
         def appVersionCode = (envRun != null && envRun.isInteger()) ? envRun.toInteger() : 1
         versionCode appVersionCode
-        versionName "1.0.${appVersionCode}"
+        versionName "${appVersionCode}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

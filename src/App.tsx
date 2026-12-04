@@ -6,6 +6,12 @@ import { ConverterGrid } from './components/ConverterGrid';
 import { ConverterWorkspace } from './components/ConverterWorkspace';
 import { Display } from './components/Display';
 import { HistoryPanel } from './components/HistoryPanel';
+import { UpdateNotificationPopup } from './components/UpdateNotificationPopup';
+import {
+  type AppUpdateInfo,
+  checkForAppUpdate,
+  dismissUpdateTag,
+} from './utils/appUpdater';
 import {
   applyPercentage,
   backspace,
@@ -64,7 +70,31 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(loadInitialTheme);
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
   const [pressedKey, setPressedKey] = useState<string | null>(null);
+  const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
   const pressTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      void checkForAppUpdate().then((info) => {
+        if (!cancelled && info) {
+          setUpdateInfo(info);
+        }
+      });
+    }, 1200);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  const handleDismissUpdate = useCallback(() => {
+    if (updateInfo) {
+      dismissUpdateTag(updateInfo.tagName);
+    }
+    setUpdateInfo(null);
+  }, [updateInfo]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -604,6 +634,12 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+      {updateInfo && (
+        <UpdateNotificationPopup
+          update={updateInfo}
+          onDismiss={handleDismissUpdate}
+        />
       )}
     </div>
   );
