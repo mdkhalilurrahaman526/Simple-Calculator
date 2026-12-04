@@ -376,13 +376,13 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
           type="button"
           onClick={onBack}
           aria-label="Back to all converters"
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 -ml-1 rounded-xl text-xs font-medium text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 -ml-1 rounded-xl text-xs font-medium text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Converters</span>
         </button>
 
-        <h2 className="font-display text-sm font-semibold text-[#0D1F14] dark:text-white truncate">
+        <h2 className="font-display text-sm font-semibold text-[#0F172A] dark:text-white truncate">
           {CATEGORY_TITLES[categoryId]}
         </h2>
 
@@ -394,7 +394,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
               disabled={isRefreshingRates}
               aria-label="Refresh exchange rates"
               title={currencyRates.isLive ? 'Live rates' : 'Reference rates'}
-              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-xl text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-xl text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${isRefreshingRates ? 'animate-spin' : ''}`}
@@ -407,10 +407,10 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             onClick={handleCopyOutput}
             aria-label={copiedResult ? 'Copied converted value' : 'Copy converted value'}
             title="Copy result"
-            className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-xl text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-xl text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             {copiedResult ? (
-              <Check className="w-4 h-4 text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
+              <Check className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" aria-hidden="true" />
             ) : (
               <Copy className="w-3.5 h-3.5" aria-hidden="true" />
             )}
@@ -430,15 +430,15 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
               onKeyDown={(e) => e.key === 'Enter' && setActiveField('a')}
               className={`p-3.5 rounded-2xl border transition-colors cursor-pointer ${
                 activeField === 'a'
-                  ? 'bg-[#F0F9F3] dark:bg-[#13251B] border-[#15803D] dark:border-[#22C55E]'
-                  : 'bg-[#F6FAF7] dark:bg-[#0F1A14] border-[#15803D]/[0.08] dark:border-white/[0.07]'
+                  ? 'bg-[#EEF4FC] dark:bg-[#132033] border-[#1D4ED8] dark:border-[#3B82F6]'
+                  : 'bg-[#F5F8FD] dark:bg-[#0E1726] border-[#1D4ED8]/[0.08] dark:border-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-medium text-[#4B6354] dark:text-[#8DA696]">
+                <span className="text-xs font-medium text-[#475B75] dark:text-[#8EA4C2]">
                   Original price
                 </span>
-                <span className="font-display text-2xl font-medium tabular-nums text-[#0D1F14] dark:text-white">
+                <span className="font-display text-2xl font-medium tabular-nums text-[#0F172A] dark:text-white">
                   {formatDisplayNumber(valueA)}
                 </span>
               </div>
@@ -451,28 +451,28 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
               onKeyDown={(e) => e.key === 'Enter' && setActiveField('b')}
               className={`p-3.5 rounded-2xl border transition-colors cursor-pointer ${
                 activeField === 'b'
-                  ? 'bg-[#F0F9F3] dark:bg-[#13251B] border-[#15803D] dark:border-[#22C55E]'
-                  : 'bg-[#F6FAF7] dark:bg-[#0F1A14] border-[#15803D]/[0.08] dark:border-white/[0.07]'
+                  ? 'bg-[#EEF4FC] dark:bg-[#132033] border-[#1D4ED8] dark:border-[#3B82F6]'
+                  : 'bg-[#F5F8FD] dark:bg-[#0E1726] border-[#1D4ED8]/[0.08] dark:border-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-medium text-[#4B6354] dark:text-[#8DA696]">
+                <span className="text-xs font-medium text-[#475B75] dark:text-[#8EA4C2]">
                   Discount (% off)
                 </span>
-                <span className="font-display text-2xl font-medium tabular-nums text-[#15803D] dark:text-[#4ADE80]">
+                <span className="font-display text-2xl font-medium tabular-nums text-[#1D4ED8] dark:text-[#60A5FA]">
                   {formatDisplayNumber(valueB)}%
                 </span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#E8F5EC] dark:bg-[#13281C] border border-[#15803D]/20 dark:border-[#22C55E]/25 flex items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#E8EFFB] dark:bg-[#132238] border border-[#1D4ED8]/20 dark:border-[#3B82F6]/25 flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs text-[#4B6354] dark:text-[#8DA696]">Final price</p>
-                <p className="text-xs font-medium text-[#15803D] dark:text-[#4ADE80] mt-0.5 tabular-nums">
+                <p className="text-xs text-[#475B75] dark:text-[#8EA4C2]">Final price</p>
+                <p className="text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] mt-0.5 tabular-nums">
                   You save {discountResult.savedAmount}
                 </p>
               </div>
-              <p className="font-display text-3xl font-semibold tabular-nums text-[#0D1F14] dark:text-white">
+              <p className="font-display text-3xl font-semibold tabular-nums text-[#0F172A] dark:text-white">
                 {discountResult.finalPrice}
               </p>
             </div>
@@ -483,7 +483,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
         {categoryId === 'bmi' && (
           <>
             <div className="flex items-center justify-end gap-1 pb-1">
-              <div className="inline-flex p-0.5 rounded-xl bg-[#15803D]/[0.08] dark:bg-white/[0.07]">
+              <div className="inline-flex p-0.5 rounded-xl bg-[#1D4ED8]/[0.08] dark:bg-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => {
@@ -493,8 +493,8 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                   }}
                   className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                     bmiSystem === 'metric'
-                      ? 'bg-white dark:bg-[#182920] text-[#0D1F14] dark:text-white shadow-xs'
-                      : 'text-[#4B6354] dark:text-[#8DA696]'
+                      ? 'bg-white dark:bg-[#162235] text-[#0F172A] dark:text-white shadow-xs'
+                      : 'text-[#475B75] dark:text-[#8EA4C2]'
                   }`}
                 >
                   Metric (kg / cm)
@@ -508,8 +508,8 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                   }}
                   className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                     bmiSystem === 'imperial'
-                      ? 'bg-white dark:bg-[#182920] text-[#0D1F14] dark:text-white shadow-xs'
-                      : 'text-[#4B6354] dark:text-[#8DA696]'
+                      ? 'bg-white dark:bg-[#162235] text-[#0F172A] dark:text-white shadow-xs'
+                      : 'text-[#475B75] dark:text-[#8EA4C2]'
                   }`}
                 >
                   Imperial (lb / in)
@@ -523,14 +523,14 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 onClick={() => setActiveField('a')}
                 className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${
                   activeField === 'a'
-                    ? 'bg-[#F0F9F3] dark:bg-[#13251B] border-[#15803D] dark:border-[#22C55E]'
-                    : 'bg-[#F6FAF7] dark:bg-[#0F1A14] border-[#15803D]/[0.08] dark:border-white/[0.07]'
+                    ? 'bg-[#EEF4FC] dark:bg-[#132033] border-[#1D4ED8] dark:border-[#3B82F6]'
+                    : 'bg-[#F5F8FD] dark:bg-[#0E1726] border-[#1D4ED8]/[0.08] dark:border-white/[0.07]'
                 }`}
               >
-                <span className="text-[11px] font-medium text-[#4B6354] dark:text-[#8DA696] block">
+                <span className="text-[11px] font-medium text-[#475B75] dark:text-[#8EA4C2] block">
                   Weight ({bmiSystem === 'metric' ? 'kg' : 'lb'})
                 </span>
-                <span className="font-display text-2xl font-medium tabular-nums text-[#0D1F14] dark:text-white mt-0.5 block truncate">
+                <span className="font-display text-2xl font-medium tabular-nums text-[#0F172A] dark:text-white mt-0.5 block truncate">
                   {formatDisplayNumber(valueA)}
                 </span>
               </button>
@@ -540,44 +540,44 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 onClick={() => setActiveField('b')}
                 className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${
                   activeField === 'b'
-                    ? 'bg-[#F0F9F3] dark:bg-[#13251B] border-[#15803D] dark:border-[#22C55E]'
-                    : 'bg-[#F6FAF7] dark:bg-[#0F1A14] border-[#15803D]/[0.08] dark:border-white/[0.07]'
+                    ? 'bg-[#EEF4FC] dark:bg-[#132033] border-[#1D4ED8] dark:border-[#3B82F6]'
+                    : 'bg-[#F5F8FD] dark:bg-[#0E1726] border-[#1D4ED8]/[0.08] dark:border-white/[0.07]'
                 }`}
               >
-                <span className="text-[11px] font-medium text-[#4B6354] dark:text-[#8DA696] block">
+                <span className="text-[11px] font-medium text-[#475B75] dark:text-[#8EA4C2] block">
                   Height ({bmiSystem === 'metric' ? 'cm' : 'in'})
                 </span>
-                <span className="font-display text-2xl font-medium tabular-nums text-[#0D1F14] dark:text-white mt-0.5 block truncate">
+                <span className="font-display text-2xl font-medium tabular-nums text-[#0F172A] dark:text-white mt-0.5 block truncate">
                   {formatDisplayNumber(valueB)}
                 </span>
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#F6FAF7] dark:bg-[#0F1A14] border border-[#15803D]/[0.08] dark:border-white/[0.07]">
+            <div className="p-3.5 rounded-2xl bg-[#F5F8FD] dark:bg-[#0E1726] border border-[#1D4ED8]/[0.08] dark:border-white/[0.07]">
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <span className="text-xs text-[#4B6354] dark:text-[#8DA696]">Body Mass Index</span>
+                  <span className="text-xs text-[#475B75] dark:text-[#8EA4C2]">Body Mass Index</span>
                   <p
                     className={`font-display text-sm font-semibold mt-0.5 ${
-                      bmiResult ? getBmiCategoryColor(bmiResult.category) : 'text-[#4B6354]'
+                      bmiResult ? getBmiCategoryColor(bmiResult.category) : 'text-[#475B75]'
                     }`}
                   >
                     {bmiResult ? bmiResult.category : 'Enter weight and height'}
                   </p>
                 </div>
-                <span className="font-display text-3xl font-semibold tabular-nums text-[#0D1F14] dark:text-white">
+                <span className="font-display text-3xl font-semibold tabular-nums text-[#0F172A] dark:text-white">
                   {bmiResult ? bmiResult.formattedBmi : '—'}
                 </span>
               </div>
               <div className="relative mt-3 h-2 rounded-full overflow-hidden bg-gradient-to-r from-[#0EA5E9] via-[#16A34A] via-60% to-[#EF4444]">
                 {bmiResult && (
                   <div
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#0D1F14] shadow-sm transition-all duration-150"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#0F172A] shadow-sm transition-all duration-150"
                     style={{ left: `${bmiResult.indicatorPercent}%` }}
                   />
                 )}
               </div>
-              <div className="flex justify-between text-[10px] text-[#4B6354] dark:text-[#8DA696] mt-1 tabular-nums">
+              <div className="flex justify-between text-[10px] text-[#475B75] dark:text-[#8EA4C2] mt-1 tabular-nums">
                 <span>18.5</span>
                 <span>25.0</span>
                 <span>30.0</span>
@@ -597,8 +597,8 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
               onKeyDown={(e) => e.key === 'Enter' && handleSwitchEditableField('a')}
               className={`p-3.5 rounded-2xl border transition-colors cursor-pointer ${
                 activeField === 'a' || categoryId === 'numeral'
-                  ? 'bg-[#F0F9F3] dark:bg-[#13251B] border-[#15803D] dark:border-[#22C55E]'
-                  : 'bg-[#F6FAF7] dark:bg-[#0F1A14] border-[#15803D]/[0.08] dark:border-white/[0.07]'
+                  ? 'bg-[#EEF4FC] dark:bg-[#132033] border-[#1D4ED8] dark:border-[#3B82F6]'
+                  : 'bg-[#F5F8FD] dark:bg-[#0E1726] border-[#1D4ED8]/[0.08] dark:border-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -612,10 +612,10 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                       setValueA((prev) => convertNumeralBase(prev, fromBase, nextBase));
                       setFromBase(nextBase);
                     }}
-                    className="bg-transparent font-display text-sm font-semibold text-[#0D1F14] dark:text-white focus:outline-none cursor-pointer"
+                    className="bg-transparent font-display text-sm font-semibold text-[#0F172A] dark:text-white focus:outline-none cursor-pointer"
                   >
                     {NUMERAL_BASES.map((b) => (
-                      <option key={b.id} value={b.id} className="bg-white dark:bg-[#0F1A14]">
+                      <option key={b.id} value={b.id} className="bg-white dark:bg-[#0E1726]">
                         {b.short} · {b.label}
                       </option>
                     ))}
@@ -626,10 +626,10 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                     value={fromUnit}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setFromUnit(e.target.value)}
-                    className="bg-transparent font-display text-sm font-semibold text-[#0D1F14] dark:text-white focus:outline-none max-w-[165px] truncate cursor-pointer"
+                    className="bg-transparent font-display text-sm font-semibold text-[#0F172A] dark:text-white focus:outline-none max-w-[165px] truncate cursor-pointer"
                   >
                     {unitList.map((u) => (
-                      <option key={u.id} value={u.id} className="bg-white dark:bg-[#0F1A14]">
+                      <option key={u.id} value={u.id} className="bg-white dark:bg-[#0E1726]">
                         {u.label}
                       </option>
                     ))}
@@ -639,8 +639,8 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 <span
                   className={`font-display text-2xl sm:text-[1.75rem] font-medium tabular-nums truncate ${
                     activeField === 'a' || categoryId === 'numeral'
-                      ? 'text-[#15803D] dark:text-[#4ADE80]'
-                      : 'text-[#0D1F14] dark:text-white'
+                      ? 'text-[#1D4ED8] dark:text-[#60A5FA]'
+                      : 'text-[#0F172A] dark:text-white'
                   }`}
                 >
                   {displayTopValue}
@@ -650,7 +650,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
 
             {/* Swap Button */}
             <div className="flex items-center justify-between px-1">
-              <span className="text-[11px] text-[#4B6354] dark:text-[#8DA696]">
+              <span className="text-[11px] text-[#475B75] dark:text-[#8EA4C2]">
                 {categoryId === 'currency'
                   ? currencyRates.isLive
                     ? 'Live exchange rate'
@@ -664,7 +664,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 type="button"
                 onClick={handleSwapUnits}
                 aria-label="Swap units"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#15803D]/[0.09] dark:bg-white/[0.08] text-[#15803D] dark:text-[#4ADE80] hover:bg-[#15803D] hover:text-white dark:hover:bg-[#15803D] dark:hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#1D4ED8]/[0.09] dark:bg-white/[0.08] text-[#1D4ED8] dark:text-[#60A5FA] hover:bg-[#1D4ED8] hover:text-white dark:hover:bg-[#1D4ED8] dark:hover:text-white transition-colors cursor-pointer"
               >
                 <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -682,8 +682,8 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 categoryId !== 'numeral' ? 'cursor-pointer' : ''
               } ${
                 activeField === 'b' && categoryId !== 'numeral'
-                  ? 'bg-[#F0F9F3] dark:bg-[#13251B] border-[#15803D] dark:border-[#22C55E]'
-                  : 'bg-[#F6FAF7] dark:bg-[#0F1A14] border-[#15803D]/[0.08] dark:border-white/[0.07]'
+                  ? 'bg-[#EEF4FC] dark:bg-[#132033] border-[#1D4ED8] dark:border-[#3B82F6]'
+                  : 'bg-[#F5F8FD] dark:bg-[#0E1726] border-[#1D4ED8]/[0.08] dark:border-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -693,10 +693,10 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                     value={toBase}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setToBase(e.target.value as NumeralBaseId)}
-                    className="bg-transparent font-display text-sm font-semibold text-[#0D1F14] dark:text-white focus:outline-none cursor-pointer"
+                    className="bg-transparent font-display text-sm font-semibold text-[#0F172A] dark:text-white focus:outline-none cursor-pointer"
                   >
                     {NUMERAL_BASES.map((b) => (
-                      <option key={b.id} value={b.id} className="bg-white dark:bg-[#0F1A14]">
+                      <option key={b.id} value={b.id} className="bg-white dark:bg-[#0E1726]">
                         {b.short} · {b.label}
                       </option>
                     ))}
@@ -707,10 +707,10 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                     value={toUnit}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setToUnit(e.target.value)}
-                    className="bg-transparent font-display text-sm font-semibold text-[#0D1F14] dark:text-white focus:outline-none max-w-[165px] truncate cursor-pointer"
+                    className="bg-transparent font-display text-sm font-semibold text-[#0F172A] dark:text-white focus:outline-none max-w-[165px] truncate cursor-pointer"
                   >
                     {unitList.map((u) => (
-                      <option key={u.id} value={u.id} className="bg-white dark:bg-[#0F1A14]">
+                      <option key={u.id} value={u.id} className="bg-white dark:bg-[#0E1726]">
                         {u.label}
                       </option>
                     ))}
@@ -720,8 +720,8 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 <span
                   className={`font-display text-2xl sm:text-[1.75rem] font-medium tabular-nums truncate ${
                     activeField === 'b' && categoryId !== 'numeral'
-                      ? 'text-[#15803D] dark:text-[#4ADE80]'
-                      : 'text-[#0D1F14] dark:text-white'
+                      ? 'text-[#1D4ED8] dark:text-[#60A5FA]'
+                      : 'text-[#0F172A] dark:text-white'
                   }`}
                 >
                   {displayBottomValue}
@@ -744,7 +744,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                   type="button"
                   disabled={!allowed}
                   onClick={() => handleDigitInput(hexChar)}
-                  className="h-10 rounded-full font-display text-sm font-semibold bg-[#D7E8DC] dark:bg-[#182920] text-[#0D1F14] dark:text-white hover:bg-[#C6DEC9] dark:hover:bg-[#223A2D] active:scale-[0.94] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
+                  className="h-10 rounded-full font-display text-sm font-semibold bg-[#D7E3F4] dark:bg-[#162235] text-[#0F172A] dark:text-white hover:bg-[#C5D7F0] dark:hover:bg-[#1E2E47] active:scale-[0.94] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
                 >
                   {hexChar}
                 </button>
@@ -763,7 +763,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => handleDigitInput(digit)}
-                className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EEF4F0] text-[#0D1F14] hover:bg-[#E2EDE6] dark:bg-[#182920] dark:text-white dark:hover:bg-[#223A2D] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
+                className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EDF2F9] text-[#0F172A] hover:bg-[#E0E9F5] dark:bg-[#162235] dark:text-white dark:hover:bg-[#1E2E47] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 {digit}
               </button>
@@ -773,7 +773,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             type="button"
             onClick={handleClear}
             aria-label="Clear value"
-            className="h-[54px] sm:h-[60px] rounded-full font-display text-lg font-medium bg-[#D7E8DC] text-[#0D1F14] hover:bg-[#C6DEC9] dark:bg-[#9BB5A4] dark:text-[#060D09] dark:hover:bg-[#AEC5B6] active:scale-[0.93] transition-all cursor-pointer"
+            className="h-[54px] sm:h-[60px] rounded-full font-display text-lg font-medium bg-[#D7E3F4] text-[#0F172A] hover:bg-[#C5D7F0] dark:bg-[#94A8C4] dark:text-[#060B14] dark:hover:bg-[#A8BAD2] active:scale-[0.93] transition-all cursor-pointer"
           >
             AC
           </button>
@@ -787,7 +787,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => handleDigitInput(digit)}
-                className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EEF4F0] text-[#0D1F14] hover:bg-[#E2EDE6] dark:bg-[#182920] dark:text-white dark:hover:bg-[#223A2D] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
+                className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EDF2F9] text-[#0F172A] hover:bg-[#E0E9F5] dark:bg-[#162235] dark:text-white dark:hover:bg-[#1E2E47] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 {digit}
               </button>
@@ -797,7 +797,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             type="button"
             onClick={handleBackspace}
             aria-label="Backspace"
-            className="h-[54px] sm:h-[60px] rounded-full flex items-center justify-center bg-[#D7E8DC] text-[#0D1F14] hover:bg-[#C6DEC9] dark:bg-[#9BB5A4] dark:text-[#060D09] dark:hover:bg-[#AEC5B6] active:scale-[0.93] transition-all cursor-pointer"
+            className="h-[54px] sm:h-[60px] rounded-full flex items-center justify-center bg-[#D7E3F4] text-[#0F172A] hover:bg-[#C5D7F0] dark:bg-[#94A8C4] dark:text-[#060B14] dark:hover:bg-[#A8BAD2] active:scale-[0.93] transition-all cursor-pointer"
           >
             <Delete className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -811,7 +811,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => handleDigitInput(digit)}
-                className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EEF4F0] text-[#0D1F14] hover:bg-[#E2EDE6] dark:bg-[#182920] dark:text-white dark:hover:bg-[#223A2D] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
+                className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EDF2F9] text-[#0F172A] hover:bg-[#E0E9F5] dark:bg-[#162235] dark:text-white dark:hover:bg-[#1E2E47] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 {digit}
               </button>
@@ -822,7 +822,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             disabled={categoryId !== 'temperature'}
             onClick={handleToggleNegative}
             aria-label="Toggle negative sign"
-            className="h-[54px] sm:h-[60px] rounded-full font-display text-lg font-medium bg-[#15803D] text-white hover:bg-[#16A34A] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
+            className="h-[54px] sm:h-[60px] rounded-full font-display text-lg font-medium bg-[#1D4ED8] text-white hover:bg-[#2563EB] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
           >
             +/−
           </button>
@@ -830,7 +830,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => handleDigitInput('0')}
-            className="col-span-2 h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium text-left pl-[22%] bg-[#EEF4F0] text-[#0D1F14] hover:bg-[#E2EDE6] dark:bg-[#182920] dark:text-white dark:hover:bg-[#223A2D] active:scale-[0.93] transition-all cursor-pointer"
+            className="col-span-2 h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium text-left pl-[22%] bg-[#EDF2F9] text-[#0F172A] hover:bg-[#E0E9F5] dark:bg-[#162235] dark:text-white dark:hover:bg-[#1E2E47] active:scale-[0.93] transition-all cursor-pointer"
           >
             0
           </button>
@@ -839,7 +839,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             disabled={categoryId === 'numeral'}
             onClick={handleDecimalInput}
             aria-label="Decimal point"
-            className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EEF4F0] text-[#0D1F14] hover:bg-[#E2EDE6] dark:bg-[#182920] dark:text-white dark:hover:bg-[#223A2D] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
+            className="h-[54px] sm:h-[60px] rounded-full font-display text-2xl font-medium bg-[#EDF2F9] text-[#0F172A] hover:bg-[#E0E9F5] dark:bg-[#162235] dark:text-white dark:hover:bg-[#1E2E47] active:scale-[0.93] disabled:opacity-25 disabled:pointer-events-none transition-all cursor-pointer"
           >
             .
           </button>
@@ -847,7 +847,7 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             type="button"
             onClick={handleCopyOutput}
             aria-label="Copy converted result"
-            className="h-[54px] sm:h-[60px] rounded-full font-display text-sm font-semibold bg-[#15803D] text-white hover:bg-[#16A34A] active:scale-[0.93] transition-all cursor-pointer"
+            className="h-[54px] sm:h-[60px] rounded-full font-display text-sm font-semibold bg-[#1D4ED8] text-white hover:bg-[#2563EB] active:scale-[0.93] transition-all cursor-pointer"
           >
             {copiedResult ? 'Copied' : 'Copy'}
           </button>

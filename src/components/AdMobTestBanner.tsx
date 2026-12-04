@@ -25,17 +25,17 @@ export const AdMobTestBanner: React.FC = () => {
       aria-label="AdMob test banner advertisement"
       className="w-full flex flex-col items-center justify-center pt-2 pb-1 shrink-0"
     >
-      <div className="relative w-full max-w-[360px] h-[52px] bg-[#FFFFFF] dark:bg-[#0F1A14] border border-[#15803D]/[0.14] dark:border-white/[0.1] rounded-xl px-3 flex items-center justify-between gap-2.5 overflow-hidden">
+      <div className="relative w-full max-w-[360px] h-[52px] bg-[#FFFFFF] dark:bg-[#0E1726] border border-[#1D4ED8]/[0.14] dark:border-white/[0.1] rounded-xl px-3 flex items-center justify-between gap-2.5 overflow-hidden">
         {/* Left: Official AdMob Test Ad Mark + Sample Banner Content */}
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-tight bg-[#15803D] text-white shrink-0">
+          <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-tight bg-[#1D4ED8] text-white shrink-0">
             Test Ad
           </span>
           <div className="min-w-0">
-            <p className="font-display text-xs font-medium text-[#0D1F14] dark:text-white truncate">
+            <p className="font-display text-xs font-medium text-[#0F172A] dark:text-white truncate">
               AdMob Banner (320×50)
             </p>
-            <p className="text-[10px] text-[#4B6354] dark:text-[#8DA696] tabular-nums truncate">
+            <p className="text-[10px] text-[#475B75] dark:text-[#8EA4C2] tabular-nums truncate">
               {ADMOB_TEST_BANNER_IDS.android}
             </p>
           </div>
@@ -48,7 +48,7 @@ export const AdMobTestBanner: React.FC = () => {
             onClick={() => setShowInfo((prev) => !prev)}
             aria-label="About AdMob test banner"
             title="Test ad unit details"
-            className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             <Info className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -57,7 +57,7 @@ export const AdMobTestBanner: React.FC = () => {
             onClick={() => setDismissed(true)}
             aria-label="Close test ad banner"
             title="Hide banner"
-            className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#4B6354] dark:text-[#8DA696] hover:text-[#0D1F14] dark:hover:text-white hover:bg-[#15803D]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -65,7 +65,7 @@ export const AdMobTestBanner: React.FC = () => {
       </div>
 
       {showInfo && (
-        <p className="mt-1.5 text-[11px] text-center text-[#4B6354] dark:text-[#8DA696] max-w-[360px] px-2">
+        <p className="mt-1.5 text-[11px] text-center text-[#475B75] dark:text-[#8EA4C2] max-w-[360px] px-2">
           Web preview of Google&apos;s official AdMob Test Banner slot (iOS:{' '}
           <span className="tabular-nums">{ADMOB_TEST_BANNER_IDS.ios}</span>). Native AdMob SDK
           renders inside Android/iOS builds.
