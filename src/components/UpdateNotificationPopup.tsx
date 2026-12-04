@@ -1,14 +1,20 @@
 import React from 'react';
-import { ArrowDownToLine, X } from 'lucide-react';
-import { APK_FILE_NAME, type AppUpdateInfo } from '../utils/appUpdater';
+import { RefreshCw, Sparkles, X } from 'lucide-react';
+import type { AppUpdateInfo } from '../utils/appUpdater';
 
 interface UpdateNotificationPopupProps {
   update: AppUpdateInfo;
+  isUpdating: boolean;
+  errorMessage: string | null;
+  onUpdateNow: () => void;
   onDismiss: () => void;
 }
 
 export const UpdateNotificationPopup: React.FC<UpdateNotificationPopupProps> = ({
   update,
+  isUpdating,
+  errorMessage,
+  onUpdateNow,
   onDismiss,
 }) => {
   return (
@@ -23,7 +29,11 @@ export const UpdateNotificationPopup: React.FC<UpdateNotificationPopupProps> = (
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <div className="w-10 h-10 rounded-full bg-[#E8EFFB] dark:bg-[#162235] text-[#1D4ED8] dark:text-[#60A5FA] flex items-center justify-center shrink-0 mt-0.5">
-              <ArrowDownToLine className="w-5 h-5" aria-hidden="true" />
+              {isUpdating ? (
+                <RefreshCw className="w-5 h-5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Sparkles className="w-5 h-5" aria-hidden="true" />
+              )}
             </div>
 
             <div className="min-w-0">
@@ -42,8 +52,9 @@ export const UpdateNotificationPopup: React.FC<UpdateNotificationPopupProps> = (
           <button
             type="button"
             onClick={onDismiss}
+            disabled={isUpdating}
             aria-label="Dismiss update notification"
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mt-2 -mr-2 rounded-full text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mt-2 -mr-2 rounded-full text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -53,30 +64,42 @@ export const UpdateNotificationPopup: React.FC<UpdateNotificationPopupProps> = (
           id="app-update-desc"
           className="mt-2 text-xs text-[#475B75] dark:text-[#8EA4C2] leading-relaxed"
         >
-          A newer build is ready on GitHub (installed: {update.currentVersionLabel}).
-          Download <span className="font-medium text-[#0F172A] dark:text-white">{APK_FILE_NAME}</span> to update.
+          A newer version is ready (installed: {update.currentVersionLabel}). Tap{' '}
+          <span className="font-medium text-[#0F172A] dark:text-white">Update Now</span> to
+          update directly inside the app.
         </p>
+
+        {errorMessage && (
+          <p
+            role="status"
+            className="mt-2 text-xs text-[#DC2626] dark:text-[#F87171] leading-snug"
+          >
+            {errorMessage}
+          </p>
+        )}
 
         <div className="mt-3.5 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onDismiss}
-            className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-medium text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            disabled={isUpdating}
+            className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-medium text-[#475B75] dark:text-[#8EA4C2] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#1D4ED8]/[0.07] dark:hover:bg-white/[0.08] transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer whitespace-nowrap shrink-0"
           >
             Later
           </button>
 
-          <a
-            href={update.downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download={APK_FILE_NAME}
-            onClick={onDismiss}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-semibold bg-[#1D4ED8] hover:bg-[#2563EB] text-white shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] whitespace-nowrap shrink-0"
+          <button
+            type="button"
+            onClick={onUpdateNow}
+            disabled={isUpdating}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-semibold bg-[#1D4ED8] hover:bg-[#2563EB] disabled:opacity-75 text-white shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ArrowDownToLine className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Download Update</span>
-          </a>
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${isUpdating ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
+            <span>{isUpdating ? 'Updating…' : 'Update Now'}</span>
+          </button>
         </div>
       </div>
     </div>

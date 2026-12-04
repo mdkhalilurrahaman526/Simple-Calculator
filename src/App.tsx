@@ -8,9 +8,9 @@ import { Display } from './components/Display';
 import { HistoryPanel } from './components/HistoryPanel';
 import { UpdateNotificationPopup } from './components/UpdateNotificationPopup';
 import {
+  applyInAppUpdate,
   type AppUpdateInfo,
   checkForAppUpdate,
-  dismissUpdateTag,
 } from './utils/appUpdater';
 import {
   applyPercentage,
@@ -71,30 +71,67 @@ export default function App() {
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
   const [pressedKey, setPressedKey] = useState<string | null>(null);
   const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
+  const [isUpdatingApp, setIsUpdatingApp] = useState(false);
+  const [updateError, setUpdateError] = useState<string | null>(null);
   const pressTimerRef = useRef<number | null>(null);
+  const lastUpdateCheckRef = useRef<number>(0);
+
+  const runUpdateCheck = useCallback(async (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastUpdateCheckRef.current < 30000) {
+      return;
+    }
+    lastUpdateCheckRef.current = now;
+    const info = await checkForAppUpdate();
+    if (info) {
+      setUpdateInfo(info);
+      setUpdateError(null);
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      void checkForAppUpdate().then((info) => {
-        if (!cancelled && info) {
-          setUpdateInfo(info);
-        }
-      });
-    }, 1200);
+      if (!cancelled) {
+        void runUpdateCheck(true);
+      }
+    }, 900);
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && !isUpdatingApp) {
+        void runUpdateCheck(false);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, []);
+  }, [isUpdatingApp, runUpdateCheck]);
+
+  const handleUpdateNow = useCallback(async () => {
+    if (!updateInfo || isUpdatingApp) return;
+    setIsUpdatingApp(true);
+    setUpdateError(null);
+    try {
+      await applyInAppUpdate(updateInfo);
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not apply update right now. Please check your connection and try again.';
+      setUpdateError(msg);
+      setIsUpdatingApp(false);
+    }
+  }, [isUpdatingApp, updateInfo]);
 
   const handleDismissUpdate = useCallback(() => {
-    if (updateInfo) {
-      dismissUpdateTag(updateInfo.tagName);
-    }
+    if (isUpdatingApp) return;
+    setUpdateError(null);
     setUpdateInfo(null);
-  }, [updateInfo]);
+  }, [isUpdatingApp]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -638,6 +675,9 @@ export default function App() {
       {updateInfo && (
         <UpdateNotificationPopup
           update={updateInfo}
+          isUpdating={isUpdatingApp}
+          errorMessage={updateError}
+          onUpdateNow={handleUpdateNow}
           onDismiss={handleDismissUpdate}
         />
       )}

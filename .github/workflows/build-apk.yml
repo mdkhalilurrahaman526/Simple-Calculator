@@ -37,6 +37,12 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Cache Android debug keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: android-debug-keystore-v1
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -55,12 +61,19 @@ jobs:
           fi
           ls -lh "$APK_PATH"
 
-      - name: Prepare APK release asset
+      - name: Prepare APK and web bundle release assets
         id: prepare-asset
         run: |
           TMP_DIR=$(mktemp -d)
           cp android/app/build/outputs/apk/debug/app-debug.apk "$TMP_DIR/Simple-Calculator.apk"
+          python3 -c "import os, zipfile; zf = zipfile.ZipFile('$TMP_DIR/web-bundle.zip', 'w', zipfile.ZIP_DEFLATED); [zf.write(os.path.join(r, f), os.path.relpath(os.path.join(r, f), 'dist')) for r, _, fs in os.walk('dist') for f in fs]; zf.close()"
+          if [ ! -s "$TMP_DIR/web-bundle.zip" ]; then
+            echo "Error: web-bundle.zip is missing or empty"
+            exit 1
+          fi
+          ls -lh "$TMP_DIR/Simple-Calculator.apk" "$TMP_DIR/web-bundle.zip"
           echo "asset_path=$TMP_DIR/Simple-Calculator.apk" >> "$GITHUB_OUTPUT"
+          echo "bundle_path=$TMP_DIR/web-bundle.zip" >> "$GITHUB_OUTPUT"
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
@@ -69,7 +82,7 @@ jobs:
           path: ${{ steps.prepare-asset.outputs.asset_path }}
           if-no-files-found: error
 
-      - name: Publish APK to GitHub Releases
+      - name: Publish APK and live bundle to GitHub Releases
         id: release
         continue-on-error: true
         env:
@@ -78,15 +91,18 @@ jobs:
           gh --version
           TAG="debug-version-${{ github.run_number }}-${{ github.run_attempt }}"
           ASSET="${{ steps.prepare-asset.outputs.asset_path }}"
-          if [ ! -s "$ASSET" ]; then
-            echo "Prepared APK asset is missing or empty"
+          BUNDLE="${{ steps.prepare-asset.outputs.bundle_path }}"
+          if [ ! -s "$ASSET" ] || [ ! -s "$BUNDLE" ]; then
+            echo "Prepared release assets are missing or empty"
             exit 1
           fi
-          gh release create "$TAG" "$ASSET#Simple-Calculator.apk" \
+          gh release create "$TAG" \
+            "$ASSET#Simple-Calculator.apk" \
+            "$BUNDLE#web-bundle.zip" \
             --title "Debug Version ${{ github.run_number }}" \
             --target "${{ github.sha }}" \
             --latest \
-            --notes "Automatically generated Simple Calculator APK (Debug Version ${{ github.run_number }}, attempt #${{ github.run_attempt }}, commit ${{ github.sha }}). For testing only."
+            --notes "Automatically generated Simple Calculator APK and in-app live update bundle (Debug Version ${{ github.run_number }}, attempt #${{ github.run_attempt }}, commit ${{ github.sha }})."
 
       - name: Report APK download result
         if: always()
@@ -102,7 +118,7 @@ jobs:
               echo "### DIRECT APK DOWNLOAD"
               echo "$DIRECT_URL"
               echo ""
-              echo "Backup Actions artifact \`Simple-Calculator-Debug-Version-${{ github.run_number }}\` is also available."
+              echo "In-app live bundle \`web-bundle.zip\` and backup Actions artifact \`Simple-Calculator-Debug-Version-${{ github.run_number }}\` are also attached."
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::warning::GitHub Release publishing failed. Check repository Settings -> Actions -> General -> Workflow permissions (Read and write permissions). The backup Actions artifact 'Simple-Calculator-Debug-Version-${{ github.run_number }}' remains available."
