@@ -1,16 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
-  <rect width="108" height="108" rx="24" fill="#1D4ED8" />
-  <rect x="28" y="20" width="52" height="68" rx="11" fill="#FFFFFF" />
-  <rect x="34" y="27" width="40" height="15" rx="4" fill="#1E3A8A" />
-  <!-- Row 1 buttons -->
-  <circle cx="40.5" cy="51.5" r="4.5" fill="#1D4ED8" />
-  <circle cx="54" cy="51.5" r="4.5" fill="#1D4ED8" />
-  <circle cx="67.5" cy="51.5" r="4.5" fill="#3B82F6" />
-  <!-- Row 2 buttons -->
-  <circle cx="40.5" cy="64" r="4.5" fill="#1D4ED8" />
-  <circle cx="54" cy="64" r="4.5" fill="#1D4ED8" />
-  <circle cx="67.5" cy="64" r="4.5" fill="#3B82F6" />
-  <!-- Row 3 buttons -->
-  <rect x="36" y="72" width="22.5" height="9" rx="4.5" fill="#1D4ED8" />
-  <circle cx="67.5" cy="76.5" r="4.5" fill="#2563EB" />
+  <defs>
+    <linearGradient id="orangeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+  </defs>
+  <!-- Orange rounded-square icon background -->
+  <rect width="108" height="108" rx="24" fill="url(#orangeBg)" />
+  <!-- Crisp white calculator card -->
+  <rect x="28" y="25" width="52" height="58" rx="11" fill="#FFFFFF" />
+  <!-- Deep burnt orange display screen -->
+  <rect x="32.5" y="30" width="43" height="29.5" rx="6" fill="#9A3412" />
+
+  <!-- App Name Row 1: SIMPLE (x: 38.3..69.7, y: 34.5..42.5) -->
+  <g fill="#FFFFFF">
+    <!-- S -->
+    <path d="M38.3,34.5 H42.7 V36.1 H39.9 V37.7 H42.7 V42.5 H38.3 V40.9 H41.1 V39.3 H38.3 Z" />
+    <!-- I -->
+    <rect x="44.2" y="34.5" width="1.8" height="8" />
+    <!-- M -->
+    <path d="M47.5,42.5 V34.5 H49.1 L50.3,38 L51.5,34.5 H53.1 V42.5 H51.6 V37.7 L50.3,41.1 L49,37.7 V42.5 Z" />
+    <!-- P -->
+    <path d="M54.5,34.5 H58.9 V39.3 H56.1 V42.5 H54.5 Z M56.1,36.1 V37.7 H57.3 V36.1 Z" fill-rule="evenodd" />
+    <!-- L -->
+    <path d="M60.3,34.5 H61.9 V40.9 H64.3 V42.5 H60.3 Z" />
+    <!-- E -->
+    <path d="M65.7,34.5 H69.7 V36 H67.2 V37.75 H69.2 V39.25 H67.2 V41 H69.7 V42.5 H65.7 Z" />
+
+    <!-- App Name Row 2: CALC (x: 39.8..68.2, y: 46.5..55.3) -->
+    <!-- C -->
+    <path d="M39.8,46.5 H45.4 V48.4 H41.7 V53.4 H45.4 V55.3 H39.8 Z" />
+    <!-- A -->
+    <path d="M47.4,46.5 H53 V55.3 H51.15 V52.4 H49.25 V55.3 H47.4 Z M49.25,48.3 V50.7 H51.15 V48.3 Z" fill-rule="evenodd" />
+    <!-- L -->
+    <path d="M55,46.5 H56.9 V53.4 H60.6 V55.3 H55 Z" />
+    <!-- C -->
+    <path d="M62.6,46.5 H68.2 V48.4 H64.5 V53.4 H68.2 V55.3 H62.6 Z" />
+  </g>
+
+  <!-- Tactile Orange Buttons (+, -, =) -->
+  <circle cx="39" cy="70.5" r="5.6" fill="#EA580C" />
+  <path d="M38.15,67.7 H39.85 V69.65 H41.8 V71.35 H39.85 V73.3 H38.15 V71.35 H36.2 V69.65 H38.15 Z" fill="#FFFFFF" />
+
+  <circle cx="54" cy="70.5" r="5.6" fill="#EA580C" />
+  <rect x="51.2" y="69.65" width="5.6" height="1.7" fill="#FFFFFF" />
+
+  <circle cx="69" cy="70.5" r="5.6" fill="#C2410C" />
+  <rect x="66.3" y="68.4" width="5.4" height="1.5" fill="#FFFFFF" />
+  <rect x="66.3" y="71.1" width="5.4" height="1.5" fill="#FFFFFF" />
 </svg>

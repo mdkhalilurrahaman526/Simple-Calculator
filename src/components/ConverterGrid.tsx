@@ -57,12 +57,12 @@ export const ConverterGrid: React.FC<ConverterGridProps> = ({
               key={tile.id}
               type="button"
               onClick={() => onSelectCategory(tile.id)}
-              className="group flex flex-col items-center justify-center gap-2.5 py-5 px-2 rounded-2xl bg-[#F5F8FD] dark:bg-[#111C2E] hover:bg-[#E7EFFB] dark:hover:bg-[#182740] active:scale-[0.96] border border-[#1D4ED8]/[0.08] dark:border-white/[0.06] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] min-h-[96px] cursor-pointer"
+              className="group flex flex-col items-center justify-center gap-2.5 py-5 px-2 rounded-2xl bg-[#FBF6F2] dark:bg-[#1B110B] hover:bg-[#F6E8DC] dark:hover:bg-[#271810] active:scale-[0.96] border border-[#C2410C]/[0.1] dark:border-white/[0.06] transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] min-h-[96px] cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-full bg-white dark:bg-[#1A2942] group-hover:bg-[#1D4ED8] dark:group-hover:bg-[#1D4ED8] text-[#1D4ED8] dark:text-[#60A5FA] group-hover:text-white flex items-center justify-center shadow-xs transition-colors duration-150">
+              <div className="w-10 h-10 rounded-full bg-white dark:bg-[#2B1B11] group-hover:bg-[#C2410C] dark:group-hover:bg-[#C2410C] text-[#C2410C] dark:text-[#FB923C] group-hover:text-white flex items-center justify-center shadow-xs transition-colors duration-150">
                 <Icon className="w-5 h-5" aria-hidden={true} />
               </div>
-              <span className="font-display text-xs sm:text-[13px] font-medium text-[#0F172A] dark:text-white text-center leading-tight">
+              <span className="font-display text-xs sm:text-[13px] font-medium text-[#1C120B] dark:text-white text-center leading-tight">
                 {tile.label}
               </span>
             </button>

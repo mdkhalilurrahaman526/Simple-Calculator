@@ -24,7 +24,7 @@ export const CalcButton: React.FC<CalcButtonProps> = ({
   className = '',
 }) => {
   const baseClasses =
-    'relative select-none font-display font-medium rounded-full flex items-center transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#0A111D] min-h-[44px] min-w-[44px] cursor-pointer active:scale-[0.93]';
+    'relative select-none font-display font-medium rounded-full flex items-center transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#120B07] min-h-[44px] min-w-[44px] cursor-pointer active:scale-[0.93]';
 
   const shapeClasses = isWide
     ? 'col-span-2 justify-start pl-[22%] sm:pl-[21%] aspect-[2.15/1]'
@@ -41,20 +41,20 @@ export const CalcButton: React.FC<CalcButtonProps> = ({
   if (variant === 'operator') {
     if (isActive) {
       colorClasses =
-        'bg-[#FFFFFF] text-[#1D4ED8] shadow-sm ring-2 ring-[#1D4ED8]/35 dark:ring-0 dark:shadow-none';
+        'bg-[#FFFFFF] text-[#C2410C] shadow-sm ring-2 ring-[#C2410C]/35 dark:ring-0 dark:shadow-none';
     } else {
       colorClasses = isPressed
-        ? 'bg-[#3B82F6] text-white scale-[0.93]'
-        : 'bg-[#1D4ED8] text-white hover:bg-[#2563EB] active:bg-[#3B82F6] shadow-sm shadow-[#1D4ED8]/25 dark:shadow-none';
+        ? 'bg-[#F97316] text-white scale-[0.93]'
+        : 'bg-[#C2410C] text-white hover:bg-[#EA580C] active:bg-[#F97316] shadow-sm shadow-[#C2410C]/25 dark:shadow-none';
     }
   } else if (variant === 'function') {
     colorClasses = isPressed
-      ? 'bg-[#B0C8EB] text-[#0F172A] dark:bg-[#BCCCE0] dark:text-[#060B14] scale-[0.93]'
-      : 'bg-[#D7E3F4] text-[#0F172A] hover:bg-[#C5D7F0] active:bg-[#B0C8EB] dark:bg-[#94A8C4] dark:text-[#060B14] dark:hover:bg-[#A8BAD2] dark:active:bg-[#BCCCE0]';
+      ? 'bg-[#D1AF93] text-[#1C120B] dark:bg-[#E5D6CA] dark:text-[#0A0604] scale-[0.93]'
+      : 'bg-[#EBD8C8] text-[#1C120B] hover:bg-[#DFC5AF] active:bg-[#D1AF93] dark:bg-[#C9B2A0] dark:text-[#0A0604] dark:hover:bg-[#D8C5B6] dark:active:bg-[#E5D6CA]';
   } else {
     colorClasses = isPressed
-      ? 'bg-[#CEDCED] text-[#0F172A] dark:bg-[#283D5E] dark:text-white scale-[0.93]'
-      : 'bg-[#EDF2F9] text-[#0F172A] hover:bg-[#E0E9F5] active:bg-[#CEDCED] dark:bg-[#162235] dark:text-white dark:hover:bg-[#1E2E47] dark:active:bg-[#283D5E]';
+      ? 'bg-[#E5D0BE] text-[#1C120B] dark:bg-[#3F2A1D] dark:text-white scale-[0.93]'
+      : 'bg-[#F7EFE8] text-[#1C120B] hover:bg-[#EFE2D6] active:bg-[#E5D0BE] dark:bg-[#241710] dark:text-white dark:hover:bg-[#312016] dark:active:bg-[#3F2A1D]';
   }
 
   const handleClick = () => {
